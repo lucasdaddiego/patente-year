@@ -1,6 +1,7 @@
 # patente-year
 
-Year of an Argentine car from its licence plate. Data from iProfesional
+Year of an Argentine car from its licence plate. Data from
+[Wikipedia](https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_Argentina) (2025 and 2026 rows) and iProfesional
 ([2018](https://www.iprofesional.com/autos/376250-como-saber-el-ano-de-un-auto-por-la-patente-en-argentina),
 [2025](https://www.iprofesional.com/actualidad/437781-como-saber-el-ano-de-un-auto-por-la-patente-en-septiembre-2025),
 [2026](https://www.iprofesional.com/impuestos/450913-como-saber-el-ano-de-un-auto-por-la-patente-en-argentina-en-2026)).
@@ -13,10 +14,11 @@ Supported formats:
 - Pre-1995 `A 000000` / `A 0000000`: returns "before 1995" and the province the letter stands for.
 
 The Mercosur table in `patente.js` lists the sources per row; `npm test` fails once its last row is
-more than 12 months old, so the table cannot go stale unnoticed. Two rows (AG 650, AI 000) are
-estimates without a published source, marked as such. The sources disagree on AG 000 AA (mayo 2023 in
-the 2018 article, octubre 2023 in the 2025 and 2026 ones): the year is 2023 either way, and the
-comment above the table records which month the table keeps and why.
+more than 12 months old, so the table cannot go stale unnoticed. Three rows (AH 100, AI 000, AI 030)
+come from Wikipedia's approximate table, which cites no source per row, and are marked as such. The
+sources disagree on AG 000 AA (mayo 2023 in the 2018 article, octubre 2023 in the 2025 and 2026
+ones): the year is 2023 either way, and the comment above the table records which month the table
+keeps and why.
 
 ## CLI
 

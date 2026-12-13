@@ -3,6 +3,8 @@
 //   https://www.iprofesional.com/autos/376250-como-saber-el-ano-de-un-auto-por-la-patente-en-argentina
 //   https://www.iprofesional.com/actualidad/437781-como-saber-el-ano-de-un-auto-por-la-patente-en-septiembre-2025
 //   https://www.iprofesional.com/impuestos/450913-como-saber-el-ano-de-un-auto-por-la-patente-en-argentina-en-2026
+// Rows after diciembre 2024 (Wikipedia, table "Evolución aproximada del patentamiento actual"):
+//   https://es.wikipedia.org/wiki/Matrículas_automovilísticas_de_Argentina
 // Works both in Node (module.exports) and in the browser (global `patente`).
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -13,10 +15,12 @@
   // Mercosur format (AA 000 AA), in use since April 2016.
   // Each row: first plate issued from that month. Order: letters, digits, letters.
   // The 2025 and 2026 articles both end at "Diciembre 2024 = AH-000-AA". The
-  // AG 650 and AI 000 rows have no published source (estimates from the
-  // 2026-10 review, kept so the table reaches the current year): replace them
-  // with sourced rows when an article covers 2025 and 2026. test.js fails
-  // once the last row is more than 12 months old.
+  // AH 100, AI 000 and AI 030 rows come from the Wikipedia table (read
+  // 2026-12-13), which calls itself approximate and cites no source per row.
+  // Its other rows are within 50 plates of the iProfesional ones, and it
+  // dates AH 000 to noviembre 2024: the table keeps diciembre (iProfesional).
+  // Replace the three rows when an article covers 2025 and 2026. test.js
+  // fails once the last row is more than 12 months old.
   //
   // Known conflict, AG 000 AA: the 2018 article (its list ends at enero 2024 =
   // AG 450) dates AG 000 to mayo 2023 and AG 300 to octubre 2023; the 2025 and
@@ -41,9 +45,10 @@
     ['AG000', 2023, 'mayo'],
     ['AG300', 2023, 'octubre'],
     ['AG450', 2024, 'enero'],
-    ['AG650', 2024, 'junio'], // unsourced estimate (see above)
     ['AH000', 2024, 'diciembre'],
-    ['AI000', 2026, 'enero'], // unsourced estimate (see above)
+    ['AH100', 2025, 'enero'], // Wikipedia, approximate (see above)
+    ['AI000', 2025, 'diciembre'], // Wikipedia, approximate (see above)
+    ['AI030', 2026, 'enero'], // Wikipedia, approximate (see above)
   ];
 
   // Old format (AAA 000), 1995-2016. The third letter identifies the
